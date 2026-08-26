@@ -1,0 +1,19 @@
+<%-include('../cabecalho.ejs')%>
+    <h1>Editar Medico</h1>
+    <div>
+        <a href="/medico/lst">Listar</a>
+    </div>
+    <div>
+        <form method="post">
+
+            <input type="hidden" name="id" value="<%=Medico.id%>"><br>
+            <label>Nome:</label>
+            <input type="text" name="nome" value="<%=Medico.nome%>"><br>
+            <label>Matrícula:</label>
+            <input type="text" name="matricula" value="<%=Medico.matricula%>"><br>
+            <button type="submit">Cadastrar</button>
+
+        </form>
+    </div>
+
+    <%-include('../rodape.ejs')%>
