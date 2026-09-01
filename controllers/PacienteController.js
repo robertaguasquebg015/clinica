@@ -1,18 +1,18 @@
 //importar o Model
-import Curso from '../models/curso.js'
+import Paciente from '../models/paciente.js'
 
-export default class CursoController{
+export default class PacienteController{
 
-    constructor(caminhoBase='curso/'){
+    constructor(caminhoBase='paciente/'){
         this.caminhoBase = caminhoBase
     
         this.openAdd = async(req, res)=>{
             res.render(caminhoBase + "add")
         }
         this.add = async(req, res)=>{
-            //cria o Curso
+            //cria o paciente
            
-            await Curso.create({
+            await Paciente.create({
                 nome: req.body.nome,
                 nivel:req.body.nivel,
                 area:req.body.area,
@@ -21,7 +21,7 @@ export default class CursoController{
             res.redirect('/'+caminhoBase + 'add');
         }
         this.list = async(req, res)=>{
-            const resultado = await Curso.find({})
+            const resultado = await Paciente.find({})
             res.render(caminhoBase + 'lst', {Cursos:resultado})
         }
 

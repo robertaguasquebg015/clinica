@@ -2,8 +2,8 @@ import express from 'express';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import routes from './routes/route.js'; // rotas externas
-import medicoRoutes from './routes/MedicoRoutes.js'; // rotas externas
-import cursoRoutes from './routes/CursoRoutes.js'; // rotas externas
+import medicoRoutes from './routes/MedicoRoutes.js';
+import pacienteRoutes from './routes/PacienteRoutes.js'; // rotas externas
 
 const PORT = 3000
 const app = express();
@@ -22,7 +22,7 @@ app.set('views', join(__dirname, '/views'));
 
 // Rotas
 app.use(medicoRoutes)
-app.use(cursoRoutes)
+app.use(pacienteRoutes)
 app.use(routes)
 app.listen(PORT, ()=>{
  console.log(

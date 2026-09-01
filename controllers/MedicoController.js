@@ -1,7 +1,7 @@
 //importar o Model
 import Medico from '../models/medico.js'
 
-export default class AlunoController{
+export default class MedicoController{
 
     constructor(caminhoBase='medico/'){
         this.caminhoBase = caminhoBase
@@ -20,14 +20,14 @@ export default class AlunoController{
         }
         this.list = async(req, res)=>{
             const resultado = await Medico.find({})
-            res.render(caminhoBase + 'lst', {Alunos:resultado})
+            res.render(caminhoBase + 'lst', {Medico:resultado})
         }
         this.find = async(req, res)=>{
             const filtro = req.body.filtro;
             const resultado = await 
             Medico.find({ nome: { $regex: filtro,
                 $options: "i" }})
-            res.render(caminhoBase + 'lst', {Alunos:resultado})
+            res.render(caminhoBase + 'lst', {Medico:resultado})
         }
 
      

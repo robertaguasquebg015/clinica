@@ -1,10 +1,10 @@
 import express from 'express';
 const router = express.Router();
 //Busca o AlunoController
-import CursoController from '../controllers/CursoController.js'
-const controle = new CursoController();
+import PacienteController from '../controllers/PacienteController.js'
+const controle = new PacienteController();
 
-const caminhobase = 'curso/'
+const caminhobase = 'paciente/'
 
 router.get('/' + caminhobase + 'add', controle.openAdd)
 router.post('/' + caminhobase + 'add', controle.add)

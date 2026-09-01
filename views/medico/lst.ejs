@@ -1,4 +1,4 @@
-<%-include('../cabecalho.ejs')%>
+<%-include('.. /cabecalho.ejs')%>
     <h1>Medicos</h1>
     <div>
         <form action="
@@ -15,7 +15,7 @@
             <td>Ações</td>
         </tr>
 
-        <%for (const {id, nome, matricula} of Alunos) {%>
+        <%for (const {id, nome, matricula} of Medico) {%>
             <tr>
                 <td>
                     <%=nome%>
@@ -29,4 +29,4 @@
             </tr>
             <%}%>
     </table>
-    <%-include('../rodape.ejs')%>
+    <%-include('.. /rodape.ejs')%>
