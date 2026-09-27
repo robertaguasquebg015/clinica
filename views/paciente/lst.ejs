@@ -1,0 +1,53 @@
+
+<%- include('../cabecalho.ejs')%>
+    <h1>Pacientes</h1>
+    <div>
+        <form action="/paciente/lst" method="post">
+            <input type="text" name="filtro" id="" placeholder="Digite o nome do paciente">
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+
+    <a href="/paciente/add">+ Novo Paciente</a>
+
+    <table>
+        <tr>
+            <td>Nome</td>
+            <td>Prontuário</td>
+            <td>Diagnóstico</td>
+            <td>Data de nascimento</td>
+            <td>Foto</td>
+            <td>Ações</td>
+        </tr>
+
+        <% for (const {id, nome, prontuario, diagnostico, datanascimento, fotoPaciente} of Pacientes) { %>
+            <tr>
+                <td>
+                    <%= nome %>
+                </td>
+                <td>
+                    <%= prontuario %>
+                </td>
+                <td>
+                    <%= diagnostico %>
+                </td>
+                <td>
+                    <%= datanascimento %>
+                </td>
+                <td>
+                    <% if (fotoPaciente) { %>
+                        <img src="<%=fotoPaciente%>" width="100" height="100" alt="Foto do paciente">
+                    <% } else { %>
+                        Sem foto
+                    <% } %>
+                </td>
+                <td>
+                    <a href="/paciente/edt/<%= id %>">Editar</a>
+                    <a href="/paciente/del/<%= id %>">Excluir</a>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+
+    <%- include('../rodape.ejs')%>
+

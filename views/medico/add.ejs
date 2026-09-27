@@ -1,17 +1,27 @@
+
 <%-include('../cabecalho.ejs')%>
-    <h1>Adicionar Medico</h1>
-    <div>
-        <a href="/medico/lst">Listar</a>
-    </div>
-    <div>
-        <form method="post">
-            <label>Nome:</label>
-            <input type="text" name="nome"><br>
-            <label>Matrícula:</label>
-            <input type="text" name="matricula"><br>
-            <button type="submit">Cadastrar</button>
 
-        </form>
-    </div>
+<h1>Adicionar Medico</h1>
 
-    <%-include('../rodape.ejs')%>
+<div>
+    <a href="/medico/lst">Listar</a>
+</div>
+
+<div>
+    <form method="post" enctype="multipart/form-data">
+
+        <label>Nome:</label>
+        <input type="text" name="nome"><br>
+
+        <label>CRM:</label>
+        <input type="text" name="crm"><br>
+
+        <label for="fotoMedico">Foto:</label>
+        <input type="file" id="fotoMedico" name="fotoMedico"><br>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+</div>
+
+<%-include('../rodape.ejs')%>

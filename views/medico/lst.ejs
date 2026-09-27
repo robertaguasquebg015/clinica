@@ -1,32 +1,64 @@
-<%-include('.. /cabecalho.ejs')%>
-    <h1>Medicos</h1>
-    <div>
-        <form action="
-        " method="post">
-            <input type="text" name="filtro" id="" placeholder="digite o nome">
-            <button type="submit">Pesquisar</button>
-        </form>
-    </div>
-    <a href="/medico/add">+ Medico</a>
-    <table>
+
+<%-include('../cabecalho.ejs')%>
+
+<h1>Medicos</h1>
+
+<div>
+    <form action="/medico/lst" method="post">
+        <input type="text" name="filtro" id="" placeholder="digite o nome">
+        <button type="submit">Pesquisar</button>
+    </form>
+</div>
+
+<a href="/medico/add">+ Medico</a>
+
+<table>
+
+    <tr>
+        <td>Nome</td>
+        <td>CRM</td>
+        <td>Foto</td>
+        <td>Ações</td>
+    </tr>
+
+    <% for (const medico of Medicos) { %>
+
         <tr>
-            <td>Nome</td>
-            <td>Matrícula</td>
-            <td>Ações</td>
+
+            <td>
+                <%= medico.nome %>
+            </td>
+
+            <td>
+                <%= medico.crm %>
+            </td>
+
+            <td>
+
+                <% if (medico.fotoMedico) { %>
+
+                    <img src="<%= medico.fotoMedico %>"
+                         width="100"
+                         height="100"
+                         alt="Foto do medico">
+
+                <% } else { %>
+
+                    Sem foto
+
+                <% } %>
+
+            </td>
+
+            <td>
+                <a href="/medico/edt/<%= medico._id %>">Editar</a>
+                <a href="/medico/del/<%= medico._id %>">Excluir</a>
+            </td>
+
         </tr>
 
-        <%for (const {id, nome, matricula} of Medico) {%>
-            <tr>
-                <td>
-                    <%=nome%>
-                </td>
-                <td>
-                    <%=matricula%>
-                </td>
-                <td><a href="/medico/edt/<%=id%>">Editar</a>
-                    <a href="/medico/del/<%=id%>">Excluir</a>
-                </td>
-            </tr>
-            <%}%>
-    </table>
-    <%-include('.. /rodape.ejs')%>
+    <% } %>
+
+</table>
+
+<%-include('../rodape.ejs')%>

@@ -1,0 +1,33 @@
+
+<%- include('../cabecalho.ejs')%>
+
+<h1>Adicionar Paciente</h1>
+
+<div>
+    <a href="/paciente/lst">Listar pacientes</a>
+</div>
+
+<div>
+    <form method="post" enctype="multipart/form-data">
+
+        <label>Nome:</label>
+        <input type="text" name="nome"><br>
+
+        <label>Prontuário:</label>
+        <input type="text" name="prontuario"><br>
+
+        <label>Diagnóstico:</label>
+        <input type="text" name="diagnostico"><br>
+
+        <label>Data de nascimento:</label>
+        <input type="date" name="datanascimento"><br>
+
+        <label for="fotoPaciente">Foto:</label>
+        <input type="file" id="fotoPaciente" name="fotoPaciente"><br>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+</div>
+
+<%- include('../rodape.ejs')%>

@@ -1,19 +1,36 @@
+
 <%-include('../cabecalho.ejs')%>
-    <h1>Editar Medico</h1>
-    <div>
-        <a href="/medico/lst">Listar</a>
-    </div>
-    <div>
-        <form method="post">
 
-            <input type="hidden" name="id" value="<%=Medico.id%>"><br>
-            <label>Nome:</label>
-            <input type="text" name="nome" value="<%=Medico.nome%>"><br>
-            <label>Matrícula:</label>
-            <input type="text" name="matricula" value="<%=Medico.matricula%>"><br>
-            <button type="submit">Cadastrar</button>
+<h1>Editar Medico</h1>
 
-        </form>
-    </div>
+<div>
+    <a href="/medico/lst">Listar</a>
+</div>
 
-    <%-include('../rodape.ejs')%>
+<div>
+    <form method="post" enctype="multipart/form-data">
+
+        <input type="hidden" name="id" value="<%=Medico._id%>"><br>
+
+        <label>Nome:</label>
+        <input type="text" name="nome" value="<%=Medico.nome%>"><br>
+
+        <label>CRM:</label>
+        <input type="text" name="crm" value="<%=Medico.crm%>"><br>
+
+        <label>Foto:</label>
+
+        <% if (Medico.fotoMedico) { %>
+
+            <img src="<%=Medico.fotoMedico%>" width="100" height="100"><br>
+
+        <% } %>
+
+        <input type="file" name="fotoMedico"><br>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+</div>
+
+<%-include('../rodape.ejs')%>

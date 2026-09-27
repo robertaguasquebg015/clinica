@@ -1,0 +1,36 @@
+
+<%- include('../cabecalho.ejs')%>
+    <h1>Editar Paciente</h1>
+    <div>
+        <a href="/paciente/lst">Listar</a>
+    </div>
+    <div>
+        <form method="post" enctype="multipart/form-data">
+
+            <input type="hidden" name="id" value="<%= Paciente._id %>"><br>
+
+            <label>Nome:</label>
+            <input type="text" name="nome" value="<%= Paciente.nome %>"><br>
+
+            <label>Prontuário:</label>
+            <input type="text" name="prontuario" value="<%= Paciente.prontuario %>"><br>
+
+            <label>Diagnóstico:</label>
+            <input type="text" name="diagnostico" value="<%= Paciente.diagnostico %>"><br>
+
+            <label>Data de nascimento:</label>
+            <input type="date" name="datanascimento" value="<%= Paciente.datanascimento %>"><br>
+
+            <label>Foto:</label>
+            <% if (Paciente.fotoPaciente) { %>
+                <img src="<%= Paciente.fotoPaciente %>" width="100" height="100"><br>
+            <% } %>
+
+            <input type="file" name="fotoPaciente"><br>
+
+            <button type="submit">Cadastrar</button>
+
+        </form>
+    </div>
+
+<%- include('../rodape.ejs')%>
