@@ -8,13 +8,13 @@ export default class PacienteController {
 
         this.caminhoBase = caminhoBase;
 
-        this.openAdd = async (req, res) => {
+        this.openAdd = async(req, res) => {
 
-            res.render(this.caminhoBase + 'add');
+            res.render(this.caminhoBase + "add");
 
-        };
+        }
 
-        this.add = async (req, res) => {
+        this.add = async(req, res) => {
 
             await Paciente.create({
 
@@ -32,53 +32,72 @@ export default class PacienteController {
 
             res.redirect('/' + this.caminhoBase + 'add');
 
-        };
+        }
 
-        this.list = async (req, res) => {
+        this.list = async(req, res) => {
 
-            const Pacientes = await Paciente.find({});
+            const resultado = await Paciente.find({});
 
-            res.render(this.caminhoBase + 'lst', {
+            const Pacientes = resultado.map((paciente) => ({
 
-                Pacientes
+                ...paciente.toObject(),
 
-            });
+                fotoPaciente: paciente.fotoPaciente
 
-        };
+                    ? `data:image/png;base64,${paciente.fotoPaciente.toString('base64')}`
 
-        this.find = async (req, res) => {
+                    : null
+
+            }));
+
+            res.render(this.caminhoBase + 'lst', { Pacientes });
+
+        }
+
+        this.find = async(req, res) => {
 
             const filtro = req.body.filtro;
 
-            const Pacientes = await Paciente.find({
+            const resultado = await Paciente.find({
 
-                nome: { $regex: filtro, $options: 'i' }
-
-            });
-
-            res.render(this.caminhoBase + 'lst', {
-
-                Pacientes
+                nome: { $regex: filtro, $options: "i" }
 
             });
 
-        };
+            const Pacientes = resultado.map((paciente) => ({
 
-        this.openEdt = async (req, res) => {
+                ...paciente.toObject(),
+
+                fotoPaciente: paciente.fotoPaciente
+
+                    ? `data:image/png;base64,${paciente.fotoPaciente.toString('base64')}`
+
+                    : null
+
+            }));
+
+            res.render(this.caminhoBase + 'lst', { Pacientes });
+
+        }
+
+        this.openEdt = async(req, res) => {
 
             const id = req.params.id;
 
             const paciente = await Paciente.findById(id);
 
-            res.render(this.caminhoBase + 'edt', {
+            if (paciente && paciente.fotoPaciente) {
 
-                Paciente: paciente
+                paciente.fotoPaciente =
+                    `data:image/png;base64,${paciente.fotoPaciente.toString('base64')}`;
 
-            });
+            }
 
-        };
+            res.render(this.caminhoBase + "edt", { Paciente: paciente });
 
-        this.edt = async (req, res) => {
+        }
+
+        this.edt = async(req, res) => {
 
             const dados = {
 
@@ -98,15 +117,15 @@ export default class PacienteController {
 
             res.redirect('/' + this.caminhoBase + 'lst');
 
-        };
+        }
 
-        this.del = async (req, res) => {
+        this.del = async(req, res) => {
 
             await Paciente.findByIdAndDelete(req.params.id);
 
             res.redirect('/' + this.caminhoBase + 'lst');
 
-        };
+        }
 
     }
 

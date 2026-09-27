@@ -1,53 +1,68 @@
-
 <%- include('../cabecalho.ejs')%>
-    <h1>Pacientes</h1>
-    <div>
-        <form action="/paciente/lst" method="post">
-            <input type="text" name="filtro" id="" placeholder="Digite o nome do paciente">
-            <button type="submit">Pesquisar</button>
-        </form>
-    </div>
 
-    <a href="/paciente/add">+ Novo Paciente</a>
+<h1>Pacientes</h1>
 
-    <table>
-        <tr>
-            <td>Nome</td>
-            <td>Prontuário</td>
-            <td>Diagnóstico</td>
-            <td>Data de nascimento</td>
-            <td>Foto</td>
-            <td>Ações</td>
-        </tr>
+<div>
+<form action="/paciente/lst" method="post">
 
-        <% for (const {id, nome, prontuario, diagnostico, datanascimento, fotoPaciente} of Pacientes) { %>
-            <tr>
-                <td>
-                    <%= nome %>
-                </td>
-                <td>
-                    <%= prontuario %>
-                </td>
-                <td>
-                    <%= diagnostico %>
-                </td>
-                <td>
-                    <%= datanascimento %>
-                </td>
-                <td>
-                    <% if (fotoPaciente) { %>
-                        <img src="<%=fotoPaciente%>" width="100" height="100" alt="Foto do paciente">
-                    <% } else { %>
-                        Sem foto
-                    <% } %>
-                </td>
-                <td>
-                    <a href="/paciente/edt/<%= id %>">Editar</a>
-                    <a href="/paciente/del/<%= id %>">Excluir</a>
-                </td>
-            </tr>
-        <% } %>
-    </table>
+<input type="text" name="filtro" id="" placeholder="Digite o nome do paciente">
 
-    <%- include('../rodape.ejs')%>
+<button type="submit">Pesquisar</button>
 
+</form>
+</div>
+
+<a href="/paciente/add">+ Novo Paciente</a>
+
+<table>
+
+<tr>
+<td>Nome</td>
+<td>Prontuário</td>
+<td>Diagnóstico</td>
+<td>Data de nascimento</td>
+<td>Foto</td>
+<td>Ações</td>
+</tr>
+
+<% for (const paciente of Pacientes) { %>
+
+<tr>
+
+<td><%= paciente.nome %></td>
+
+<td><%= paciente.prontuario %></td>
+
+<td><%= paciente.diagnostico %></td>
+
+<td><%= paciente.datanascimento.toLocaleDateString('pt-BR') %></td>
+
+<td>
+
+<% if (paciente.fotoPaciente) { %>
+
+<img src="<%= paciente.fotoPaciente %>" width="100" height="100" alt="Foto do paciente">
+
+<% } else { %>
+
+Sem foto
+
+<% } %>
+
+</td>
+
+<td>
+
+<a href="/paciente/edt/<%= paciente._id %>">Editar</a>
+
+<a href="/paciente/del/<%= paciente._id %>">Excluir</a>
+
+</td>
+
+</tr>
+
+<% } %>
+
+</table>
+
+<%- include('../rodape.ejs')%>

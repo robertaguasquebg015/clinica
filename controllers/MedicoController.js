@@ -10,7 +10,7 @@ export default class MedicoController{
 
         this.openAdd = async(req, res)=>{
 
-            res.render(caminhoBase + "add")
+            res.render(this.caminhoBase + "add")
 
         }
 
@@ -26,27 +26,27 @@ export default class MedicoController{
 
             });
 
-            res.redirect('/' + caminhoBase + 'add');
+            res.redirect('/' + this.caminhoBase + 'add');
 
         }
 
         this.list = async(req, res)=>{
 
-            const resultado = await Medico.find({}).lean();
+            const resultado = await Medico.find({});
 
             const Medicos = resultado.map((medico) => ({
 
-                ...medico,
+                ...medico.toObject(),
 
                 fotoMedico: medico.fotoMedico
 
-                    ? `data:image/png;base64,${Buffer.from(medico.fotoMedico).toString('base64')}`
+                    ? `data:image/png;base64,${medico.fotoMedico.toString('base64')}`
 
                     : null
 
             }));
 
-            res.render(caminhoBase + 'lst', { Medicos });
+            res.render(this.caminhoBase + 'lst', { Medicos });
 
         }
 
@@ -58,21 +58,21 @@ export default class MedicoController{
 
                 nome: { $regex: filtro, $options: "i" }
 
-            }).lean();
+            });
 
             const Medicos = resultado.map((medico) => ({
 
-                ...medico,
+                ...medico.toObject(),
 
                 fotoMedico: medico.fotoMedico
 
-                    ? `data:image/png;base64,${Buffer.from(medico.fotoMedico).toString('base64')}`
+                    ? `data:image/png;base64,${medico.fotoMedico.toString('base64')}`
 
                     : null
 
             }));
 
-            res.render(caminhoBase + 'lst', { Medicos });
+            res.render(this.caminhoBase + 'lst', { Medicos });
 
         }
 
@@ -80,15 +80,16 @@ export default class MedicoController{
 
             const id = req.params.id;
 
-            const medico = await Medico.findById(id).lean();
+            const medico = await Medico.findById(id);
 
             if (medico && medico.fotoMedico) {
 
-                medico.fotoMedico = `data:image/png;base64,${Buffer.from(medico.fotoMedico).toString('base64')}`;
+                medico.fotoMedico =
+                    `data:image/png;base64,${medico.fotoMedico.toString('base64')}`;
 
             }
 
-            res.render(caminhoBase + "edt", { Medico: medico });
+            res.render(this.caminhoBase + "edt", { Medico: medico });
 
         }
 
@@ -106,7 +107,7 @@ export default class MedicoController{
 
             await Medico.findByIdAndUpdate(req.params.id, dados);
 
-            res.redirect('/' + caminhoBase + 'lst');
+            res.redirect('/' + this.caminhoBase + 'lst');
 
         }
 
@@ -114,7 +115,7 @@ export default class MedicoController{
 
             await Medico.findByIdAndDelete(req.params.id);
 
-            res.redirect('/' + caminhoBase + 'lst');
+            res.redirect('/' + this.caminhoBase + 'lst');
 
         }
 

@@ -36,15 +36,7 @@ const Paciente = conexao.Schema({
 
     fotoPaciente: {
 
-        type: Buffer,
-
-        get: (valor) => {
-
-            if (!valor) return null;
-
-            return `data:image/png;base64,${valor.toString('base64')}`;
-
-        }
+        type: Buffer
 
     }
 
