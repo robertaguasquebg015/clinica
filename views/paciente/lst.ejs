@@ -35,7 +35,7 @@
 
 <td><%= paciente.diagnostico %></td>
 
-<td><%= paciente.datanascimento.toLocaleDateString('pt-BR') %></td>
+<td><%= paciente.datanascimento.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %></td>
 
 <td>
 
