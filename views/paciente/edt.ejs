@@ -10,13 +10,13 @@
             <input type="hidden" name="id" value="<%= Paciente._id %>"><br>
 
             <label>Nome:</label>
-            <input type="text" name="nome" value="<%= Paciente.nome %>"><br>
+            <input type="text" name="nome" required value="<%= Paciente.nome %>"><br>
 
             <label>Prontuário:</label>
-            <input type="text" name="prontuario" value="<%= Paciente.prontuario %>"><br>
+            <input type="text" name="prontuario" required value="<%= Paciente.prontuario %>"><br>
 
             <label>Diagnóstico:</label>
-            <input type="text" name="diagnostico" value="<%= Paciente.diagnostico %>"><br>
+            <input type="text" name="diagnostico" required value="<%= Paciente.diagnostico %>"><br>
 
             <label>Data de nascimento:</label>
             <input type="date" name="datanascimento" required value="<%= Paciente.datanascimento.toISOString().split('T')[0] %>"><br>
