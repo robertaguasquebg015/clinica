@@ -19,7 +19,7 @@
             <input type="text" name="diagnostico" value="<%= Paciente.diagnostico %>"><br>
 
             <label>Data de nascimento:</label>
-            <input type="date" name="datanascimento" value="<%= Paciente.datanascimento %>"><br>
+            <input type="date" name="datanascimento" required value="<%= Paciente.datanascimento.toISOString().split('T')[0] %>"><br>
 
             <label>Foto:</label>
             <% if (Paciente.fotoPaciente) { %>
