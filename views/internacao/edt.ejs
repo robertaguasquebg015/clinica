@@ -1,0 +1,103 @@
+
+<%- include('../site/cabecalho.ejs') %>
+
+<div class="container">
+    <h1>Editar Internação</h1>
+
+    <form action="/internacao/edt/<%= Internacao._id %>" method="POST">
+
+        <label>Paciente:</label>
+        <select name="paciente" required>
+
+            <% Pacientes.forEach(paciente => { %>
+                <option
+                    value="<%= paciente._id %>"
+                    <%= Internacao.paciente && Internacao.paciente._id.toString() === paciente._id.toString() ? 'selected' : '' %>
+                >
+                    <%= paciente.nome %>
+                </option>
+            <% }) %>
+
+        </select>
+
+        <label>Médico responsável:</label>
+        <select name="medico" required>
+
+            <% Medicos.forEach(medico => { %>
+                <option
+                    value="<%= medico._id %>"
+                    <%= Internacao.medico && Internacao.medico._id.toString() === medico._id.toString() ? 'selected' : '' %>
+                >
+                    <%= medico.nome %> - CRM: <%= medico.crm %>
+                </option>
+            <% }) %>
+
+        </select>
+
+        <label>Prontuário:</label>
+        <select name="prontuario" required>
+
+            <% Prontuarios.forEach(prontuario => { %>
+                <option
+                    value="<%= prontuario._id %>"
+                    <%= Internacao.prontuario && Internacao.prontuario._id.toString() === prontuario._id.toString() ? 'selected' : '' %>
+                >
+                    <%= prontuario.paciente ? prontuario.paciente.nome : 'Paciente não identificado' %>
+                    - <%= new Date(prontuario.dataAtendimento).toLocaleDateString('pt-BR') %>
+                </option>
+            <% }) %>
+
+        </select>
+
+        <label>Histórico Médico do Prontuário:</label>
+
+        <textarea rows="4" readonly><%= Internacao.prontuario ? Internacao.prontuario.historicoMedico : 'Histórico não encontrado' %></textarea>
+
+        <label>Quarto:</label>
+        <input
+            type="text"
+            name="quarto"
+            value="<%= Internacao.quarto %>"
+            required
+        >
+
+        <label>Leito:</label>
+        <input
+            type="text"
+            name="leito"
+            value="<%= Internacao.leito %>"
+            required
+        >
+
+        <label>Data da internação:</label>
+        <input
+            type="date"
+            name="dataInternacao"
+            value="<%= new Date(Internacao.dataInternacao).toISOString().split('T')[0] %>"
+            required
+        >
+
+        <label>Previsão de alta:</label>
+        <input
+            type="date"
+            name="previsaoAlta"
+            value="<%= Internacao.previsaoAlta ? new Date(Internacao.previsaoAlta).toISOString().split('T')[0] : '' %>"
+        >
+
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="Internado" <%= Internacao.status === 'Internado' ? 'selected' : '' %>>
+                Internado
+            </option>
+
+            <option value="Alta" <%= Internacao.status === 'Alta' ? 'selected' : '' %>>
+                Alta
+            </option>
+        </select>
+
+        <button type="submit">Salvar Alterações</button>
+
+    </form>
+</div>
+
+<%- include('../site/rodape.ejs') %>

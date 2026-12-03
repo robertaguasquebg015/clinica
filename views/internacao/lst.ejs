@@ -1,0 +1,90 @@
+
+<%- include('../site/cabecalho.ejs') %>
+
+<div class="container">
+    <h1>Internações</h1>
+
+    <a href="/internacao/add">
+        <button type="button">Nova Internação</button>
+    </a>
+
+    <form action="/internacao/lst" method="POST">
+        <input
+            type="text"
+            name="filtro"
+            placeholder="Pesquisar internação..."
+        >
+
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Paciente</th>
+                <th>Médico</th>
+                <th>Histórico Médico</th>
+                <th>Prontuário</th>
+                <th>Quarto</th>
+                <th>Leito</th>
+                <th>Data de Internação</th>
+                <th>Previsão de Alta</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% Internacoes.forEach(internacao => { %>
+                <tr>
+                    <td>
+                        <%= internacao.paciente ? internacao.paciente.nome : 'Não informado' %>
+                    </td>
+
+                    <td>
+                        <%= internacao.medico ? internacao.medico.nome : 'Não informado' %>
+                    </td>
+
+                    <td>
+                        <%= internacao.prontuario ? internacao.prontuario.historicoMedico : 'Não informado' %>
+                    </td>
+
+                    <td>
+                        <%= internacao.prontuario ? new Date(internacao.prontuario.dataAtendimento).toLocaleDateString('pt-BR') : 'Não informado' %>
+                    </td>
+
+                    <td><%= internacao.quarto %></td>
+
+                    <td><%= internacao.leito %></td>
+
+                    <td>
+                        <%= new Date(internacao.dataInternacao).toLocaleDateString('pt-BR') %>
+                    </td>
+
+                    <td>
+                        <%= internacao.previsaoAlta ? new Date(internacao.previsaoAlta).toLocaleDateString('pt-BR') : 'Não definida' %>
+                    </td>
+
+                    <td><%= internacao.status %></td>
+
+                    <td>
+                        <a href="/internacao/edt/<%= internacao._id %>">
+                            Editar
+                        </a>
+
+                        |
+
+                        <a
+                            href="/internacao/del/<%= internacao._id %>"
+                            onclick="return confirm('Deseja excluir esta internação?')"
+                        >
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../site/rodape.ejs') %>

@@ -17,6 +17,8 @@ import medicamentoRoutes from './routes/MedicamentoRoutes.js';
 
 import siteRoutes from './routes/SiteRoutes.js';
 
+import internacaoRoutes from './routes/InternacaoRoutes.js';
+
 import multer from 'multer';
 
 const storage = multer.memoryStorage();
@@ -54,6 +56,8 @@ app.use(pacienteRoutes);
 app.use(prontuarioRoutes);
 
 app.use(medicamentoRoutes);
+
+app.use(internacaoRoutes);
 
 app.use(siteRoutes);
 

@@ -1,0 +1,67 @@
+
+<%- include('../site/cabecalho.ejs') %>
+
+<div class="container">
+    <h1>Cadastrar Internação</h1>
+
+    <form action="/internacao/add" method="POST">
+
+        <label>Paciente:</label>
+        <select name="paciente" required>
+            <option value="">Selecione o paciente</option>
+
+            <% Pacientes.forEach(paciente => { %>
+                <option value="<%= paciente._id %>">
+                    <%= paciente.nome %>
+                </option>
+            <% }) %>
+        </select>
+
+        <label>Médico responsável:</label>
+        <select name="medico" required>
+            <option value="">Selecione o médico</option>
+
+            <% Medicos.forEach(medico => { %>
+                <option value="<%= medico._id %>">
+                    <%= medico.nome %> - CRM: <%= medico.crm %>
+                </option>
+            <% }) %>
+        </select>
+
+        <label>Prontuário:</label>
+        <select name="prontuario" required>
+            <option value="">Selecione o prontuário</option>
+
+            <% Prontuarios.forEach(prontuario => { %>
+                <option value="<%= prontuario._id %>">
+                    <%= prontuario.paciente ? prontuario.paciente.nome : 'Paciente não identificado' %>
+                    - <%= new Date(prontuario.dataAtendimento).toLocaleDateString('pt-BR') %>
+                </option>
+            <% }) %>
+        </select>
+
+        <label>Quarto:</label>
+        <input type="text" name="quarto" required>
+
+        <label>Leito:</label>
+        <input type="text" name="leito" required>
+
+        <label>Data da internação:</label>
+        <input type="date" name="dataInternacao" required>
+
+        <label>Previsão de alta:</label>
+        <input type="date" name="previsaoAlta">
+
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="">Selecione o status</option>
+            <option value="Internado">Internado</option>
+            <option value="Alta">Alta</option>
+        </select>
+
+        <button type="submit">Cadastrar Internação</button>
+
+    </form>
+</div>
+
+<%- include('../site/rodape.ejs') %>
