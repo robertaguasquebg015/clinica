@@ -1,0 +1,49 @@
+
+<%- include('../site/cabecalho.ejs') %>
+
+<h1>Estoque de Medicamentos</h1>
+
+<div>
+    <form action="/medicamento/lst" method="post">
+        <input type="text" name="filtro" placeholder="Digite o nome do medicamento">
+        <button type="submit">Pesquisar</button>
+    </form>
+</div>
+
+<a href="/medicamento/add">+ Novo Medicamento</a>
+
+<table>
+
+    <tr>
+        <td>Nome</td>
+        <td>Fabricante</td>
+        <td>Quantidade</td>
+        <td>Quantidade mínima</td>
+        <td>Validade</td>
+        <td>Lote</td>
+        <td>Local</td>
+        <td>Ações</td>
+    </tr>
+
+    <% for (const medicamento of medicamentos) { %>
+
+        <tr>
+            <td><%= medicamento.nome %></td>
+            <td><%= medicamento.fabricante || '-' %></td>
+            <td><%= medicamento.quantidadeEstoque %></td>
+            <td><%= medicamento.quantidadeMinima %></td>
+            <td><%= new Date(medicamento.validade).toLocaleDateString('pt-BR') %></td>
+            <td><%= medicamento.lote %></td>
+            <td><%= medicamento.localArmazenamento || '-' %></td>
+
+            <td>
+                <a href="/medicamento/edt/<%= medicamento._id %>">Editar</a>
+                <a href="/medicamento/del/<%= medicamento._id %>">Excluir</a>
+            </td>
+        </tr>
+
+    <% } %>
+
+</table>
+
+<%- include('../site/rodape.ejs') %>

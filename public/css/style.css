@@ -1,276 +1,342 @@
-/* Estilos Gerais */
+
+
+:root {
+    --navy: #172b3a;
+    --blue-dark: #24465a;
+    --blue: #39758b;
+    --blue-light: #e7f0f4;
+    --red: #b84b50;
+    --white: #ffffff;
+    --background: #ffffff;
+    --text: #000000;
+    --muted: #71818a;
+    --border: #d9e1e5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
-
     font-family: Arial, sans-serif;
-
-    background-image: url('/thepitt.jpg');
-
-    background-size: cover;
-
-    background-position: center;
-
-    background-repeat: no-repeat;
-
-    background-attachment: fixed;
-
-    margin: 0;
-
-    padding: 0;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
+    background: #ffffff;
     min-height: 100vh;
-
+    display: flex;
+    flex-direction: column;
+    color: #000000;
+    line-height: 1.6;
 }
 
+/* =====================================
+   HOME — IMAGEM THE PITT
+===================================== */
 
-/* Camada escura para melhorar a leitura */
+body.home-page {
+    background-image:
+        linear-gradient(rgba(15, 30, 42, 0.48), rgba(15, 30, 42, 0.58)),
+        url('/thepitt.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
 
-body::before {
+/* =====================================
+   HEADER
+===================================== */
 
-    content: "";
-
-    position: fixed;
-
-    top: 0;
-
-    left: 0;
-
+header {
     width: 100%;
-
-    height: 100%;
-
-    background-color: rgba(20, 35, 45, 0.45);
-
-    z-index: -1;
-
+    background: rgba(23, 43, 58, 0.97);
+    padding: 17px 35px;
+    border-bottom: 3px solid var(--blue);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
 }
-
-
-.footer {
-
-    padding: 20px;
-
-    color: #dce6ea;
-
-}
-
-
-/* Container */
-
-.container {
-
-    background-color: rgba(255, 255, 255, 0.96);
-
-    padding: 20px;
-
-    border-radius: 6px;
-
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
-
-    width: 80%;
-
-    max-width: 100%;
-
-}
-
-
-/* Títulos */
-
-h1 {
-
-    text-align: center;
-
-    color: #263f4a;
-
-    margin-bottom: 20px;
-
-}
-
-
-/* Menu de Navegação */
 
 .menu ul {
-
     list-style: none;
-
-    padding: 0;
-
-    margin: 0;
-
     display: flex;
-
-    flex-direction: row;
-
-    gap: 10px;
-
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
-
 
 .menu ul li {
-
     text-align: center;
-
 }
 
+.menu .btn {
+    background: transparent;
+    color: #eaf2f5;
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
 
-/* Formulário */
+.menu .btn:hover {
+    background: var(--blue);
+    color: white;
+}
+
+/* =====================================
+   CONTEÚDO
+===================================== */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.container {
+    background: #ffffff;
+    color: #000000;
+    padding: 35px;
+    border-radius: 10px;
+    border-top: 5px solid var(--blue);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    overflow-x: auto;
+}
+
+/* =====================================
+   TÍTULOS E TEXTOS
+===================================== */
+
+h1 {
+    text-align: center;
+    color: #000000;
+    margin-bottom: 28px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+h2 {
+    color: #000000;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: var(--blue-dark);
+    margin-bottom: 12px;
+}
+
+p {
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   FORMULÁRIOS
+===================================== */
+
+form {
+    width: 100%;
+}
 
 .form-group {
-
-    margin-bottom: 15px;
-
+    margin-bottom: 20px;
 }
-
 
 .form-group label {
-
     display: block;
-
-    margin-bottom: 5px;
-
-    color: #52636b;
-
+    margin-bottom: 7px;
+    color: #000000;
+    font-weight: 600;
+    font-size: 14px;
 }
 
-
-.form-group input {
-
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
     width: 100%;
-
-    padding: 8px;
-
-    border: 1px solid #b9c5ca;
-
-    border-radius: 4px;
-
-    box-sizing: border-box;
-
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    background: #ffffff;
+    color: #000000;
+    outline: none;
+    transition: 0.2s;
 }
 
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(57, 117, 139, 0.12);
+    background: white;
+}
 
-/* Botões */
+/* =====================================
+   BOTÕES
+===================================== */
 
 .btn {
-
     display: inline-block;
-
-    padding: 10px 15px;
-
+    padding: 11px 18px;
     border: none;
-
-    border-radius: 4px;
-
+    border-radius: 5px;
     cursor: pointer;
-
     text-align: center;
-
     text-decoration: none;
-
     font-size: 14px;
-
-    background-color: #47798d;
-
-    color: #fff;
-
+    font-weight: 600;
+    background: var(--blue);
+    color: white;
+    transition: 0.2s;
 }
-
-
-.btn.edit {
-
-    background-color: #78909c;
-
-    color: #fff;
-
-}
-
-
-.btn.add {
-
-    color: #fff;
-
-    background-color: #2f6478;
-
-}
-
-
-.btn.delete {
-
-    background-color: #b94a48;
-
-    color: #fff;
-
-}
-
-
-.btn.cancelar {
-
-    background-color: #6c757d;
-
-    color: #fff;
-
-}
-
 
 .btn:hover {
-
-    opacity: 0.9;
-
+    filter: brightness(1.1);
+    transform: translateY(-1px);
 }
 
+.btn.edit {
+    background: #718795;
+    color: white;
+}
 
-/* Tabela */
+.btn.add {
+    background: #39758b;
+    color: white;
+}
+
+.btn.delete {
+    background: var(--red);
+    color: white;
+}
+
+.btn.cancelar {
+    background: #78858c;
+    color: white;
+}
+
+/* =====================================
+   TABELAS
+===================================== */
 
 table {
-
     width: 100%;
-
     border-collapse: collapse;
-
-    margin-top: 20px;
-
-    background-color: white;
-
+    margin-top: 24px;
+    background: white;
+    border-radius: 7px;
+    overflow: hidden;
 }
-
 
 table th,
 table td {
-
-    padding: 10px;
-
+    padding: 14px;
     text-align: left;
-
-    border-bottom: 1px solid #d5dde0;
-
+    border-bottom: 1px solid #e5eaed;
 }
-
 
 table th {
-
-    background-color: #dce7eb;
-
-    color: #344d58;
-
+    background: var(--navy);
+    color: white;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
+table td {
+    color: #000000;
+    font-size: 14px;
+}
 
 table tr:hover {
-
-    background-color: #f1f5f6;
-
+    background: #f0f6f8;
 }
 
-
-/* Pesquisa */
+/* =====================================
+   PESQUISA
+===================================== */
 
 .search {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
 
-    text-align: right;
+.search input {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    max-width: 300px;
+    color: #000000;
+    background: #ffffff;
+}
 
+/* =====================================
+   RODAPÉ
+===================================== */
+
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    color: #dce7ed;
+    background: rgba(23, 43, 58, 0.97);
+    border-top: 2px solid var(--blue);
+}
+
+.footer {
+    padding: 10px;
+    color: #dce7ed;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .container {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    table th,
+    table td {
+        padding: 9px;
+    }
+
+    .search {
+        justify-content: center;
+    }
 }

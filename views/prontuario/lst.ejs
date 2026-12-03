@@ -1,0 +1,52 @@
+
+<%- include('../site/cabecalho.ejs') %>
+
+<h1>Prontuários</h1>
+
+<div>
+    <form action="/prontuario/lst" method="post">
+        <input type="text" name="filtro" placeholder="Digite o nome do paciente">
+        <button type="submit">Pesquisar</button>
+    </form>
+</div>
+
+<a href="/prontuario/add">+ Novo Prontuário</a>
+
+<table>
+
+    <tr>
+        <td>Paciente</td>
+        <td>Data do atendimento</td>
+        <td>Histórico médico</td>
+        <td>Alergias</td>
+        <td>Medicamentos em uso</td>
+        <td>Observações</td>
+        <td>Ações</td>
+    </tr>
+
+    <% for (const prontuario of Prontuarios) { %>
+
+        <tr>
+            <td><%= prontuario.paciente ? prontuario.paciente.nome : 'Não informado' %></td>
+
+            <td><%= new Date(prontuario.dataAtendimento).toLocaleDateString('pt-BR') %></td>
+
+            <td><%= prontuario.historicoMedico %></td>
+
+            <td><%= prontuario.alergias || 'Nenhuma' %></td>
+
+            <td><%= prontuario.medicamentosEmUso || 'Nenhum' %></td>
+
+            <td><%= prontuario.observacoes || '-' %></td>
+
+            <td>
+                <a href="/prontuario/edt/<%= prontuario._id %>">Editar</a>
+                <a href="/prontuario/del/<%= prontuario._id %>">Excluir</a>
+            </td>
+        </tr>
+
+    <% } %>
+
+</table>
+
+<%- include('../site/rodape.ejs') %>

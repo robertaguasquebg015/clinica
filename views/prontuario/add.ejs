@@ -1,0 +1,42 @@
+
+<%- include('../site/cabecalho.ejs') %>
+
+<h1>Adicionar Prontuário</h1>
+
+<div>
+    <a href="/prontuario/lst">Listar prontuários</a>
+</div>
+
+<div>
+    <form method="post">
+
+        <label>Paciente:</label>
+        <select name="paciente" required>
+            <% for (const paciente of Pacientes) { %>
+                <option value="<%= paciente._id %>">
+                    <%= paciente.nome %>
+                </option>
+            <% } %>
+        </select><br>
+
+        <label>Data do atendimento:</label>
+        <input type="date" name="dataAtendimento" required><br>
+
+        <label>Histórico médico:</label>
+        <textarea name="historicoMedico" required></textarea><br>
+
+        <label>Alergias:</label>
+        <input type="text" name="alergias"><br>
+
+        <label>Medicamentos em uso:</label>
+        <input type="text" name="medicamentosEmUso"><br>
+
+        <label>Observações:</label>
+        <textarea name="observacoes"></textarea><br>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+</div>
+
+<%- include('../site/rodape.ejs') %>

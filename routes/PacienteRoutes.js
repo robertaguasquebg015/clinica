@@ -2,6 +2,8 @@ import express from 'express';
 
 const router = express.Router();
 
+//Busca o PacienteController
+
 import PacienteController from '../controllers/PacienteController.js'
 
 const controle = new PacienteController();

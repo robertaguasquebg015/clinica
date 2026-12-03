@@ -1,0 +1,44 @@
+
+<%- include('../site/cabecalho.ejs') %>
+
+<h1>Editar Prontuário</h1>
+
+<div>
+    <a href="/prontuario/lst">Listar prontuários</a>
+</div>
+
+<div>
+    <form method="post">
+
+        <label>Paciente:</label>
+        <select name="paciente" required>
+            <% for (const paciente of Pacientes) { %>
+                <option value="<%= paciente._id %>"
+                    <%= Prontuario.paciente && Prontuario.paciente._id.toString() === paciente._id.toString() ? 'selected' : '' %>>
+                    <%= paciente.nome %>
+                </option>
+            <% } %>
+        </select><br>
+
+        <label>Data do atendimento:</label>
+        <input type="date" name="dataAtendimento"
+            value="<%= new Date(Prontuario.dataAtendimento).toISOString().split('T')[0] %>"><br>
+
+        <label>Histórico médico:</label>
+        <textarea name="historicoMedico"><%= Prontuario.historicoMedico %></textarea><br>
+
+        <label>Alergias:</label>
+        <input type="text" name="alergias" value="<%= Prontuario.alergias || '' %>"><br>
+
+        <label>Medicamentos em uso:</label>
+        <input type="text" name="medicamentosEmUso" value="<%= Prontuario.medicamentosEmUso || '' %>"><br>
+
+        <label>Observações:</label>
+        <textarea name="observacoes"><%= Prontuario.observacoes || '' %></textarea><br>
+
+        <button type="submit">Salvar alterações</button>
+
+    </form>
+</div>
+
+<%- include('../site/rodape.ejs') %>

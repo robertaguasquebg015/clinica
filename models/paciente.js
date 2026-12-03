@@ -9,7 +9,7 @@ const Paciente = conexao.Schema({
         required: true
 
     },
-
+ 
     prontuario: {
 
         type: String,
