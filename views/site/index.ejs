@@ -1,12 +1,52 @@
 
 <%- include('cabecalho.ejs') %>
 
+<style>
+    body {
+        background-image:
+            linear-gradient(rgba(15, 30, 42, 0.48), rgba(15, 30, 42, 0.58)),
+            url('/css/thepitt.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    }
+
+    h1, h2, h3, p, ul {
+        color: white;
+    }
+
+    h1 {
+        margin-top: 40px;
+    }
+
+    ul {
+        margin: 20px 40px;
+    }
+
+    ul li {
+        margin-bottom: 12px;
+    }
+
+    ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    ul li a:hover {
+        text-decoration: underline;
+    }
+</style>
+
 <h1>Bem-vindo ao Sistema Hospitalar de The Pitt!</h1>
 
 <h2>Sistema de Gerenciamento Hospitalar</h2>
 
-<p>Plataforma desenvolvida para auxiliar na organização
-e no gerenciamento das informações hospitalares.</p>
+<p>
+    Plataforma desenvolvida para auxiliar na organização
+    e no gerenciamento das informações hospitalares.
+</p>
 
 <h3>Funcionalidades do sistema</h3>
 
